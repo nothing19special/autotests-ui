@@ -1,7 +1,6 @@
 import pytest
 from pages.courses.courses_list_page import CoursesListPage
 from pages.courses.create_course_page import CreateCoursePage
-from pages.base_page import BasePage
 
 @pytest.mark.courses
 @pytest.mark.regression
@@ -58,7 +57,6 @@ class TestCourses:
             min_score="1"
         )
         create_course_page.create_course_toolbar_view.click_create_course_button()
-        courses_list_page.visit('https://nikita-filonov.github.io/qa-automation-engineer-ui-course/#/courses')
         courses_list_page.course_view.check_visible(index=0)
         courses_list_page.course_view.check_have_value(
             index=0,
@@ -76,7 +74,6 @@ class TestCourses:
             min_score="2"
         )
         create_course_page.create_course_toolbar_view.click_create_course_button()
-        courses_list_page.visit('https://nikita-filonov.github.io/qa-automation-engineer-ui-course/#/courses')
         courses_list_page.course_view.check_visible(index=0)
         courses_list_page.course_view.check_have_value(
             index=0,
