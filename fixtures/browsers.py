@@ -1,5 +1,6 @@
 import pytest
 from playwright.sync_api import sync_playwright, Page, Playwright
+from pages.authentication.registration_page import RegistrationPage
 
 
 #Открытие страницы. Без дополнительных параметров
@@ -17,25 +18,14 @@ def initialize_browser_state(playwright: Playwright) -> None:
     context = browser.new_context()
     page = context.new_page()
 
+    registration_page = RegistrationPage(page=page)
+
+
     # Переход на страницу регистрации
-    page.goto('https://nikita-filonov.github.io/qa-automation-engineer-ui-course/#/auth/registration')
+    registration_page.visit('https://nikita-filonov.github.io/qa-automation-engineer-ui-course/#/auth/registration')
 
-    # Ввод почты
-    registration_email_form = page.get_by_test_id('registration-form-email-input').locator('input')
-    registration_email_form.fill('email@test.test')
-
-    # Ввод никнейма
-    registration_username_form = page.get_by_test_id('registration-form-username-input').locator('input')
-    registration_username_form.fill('nickname')
-
-    # Ввод пароля
-    registration_password_form = page.get_by_test_id('registration-form-password-input').locator('input')
-    registration_password_form.fill('password')
-
-    # Нажатия на кнопку регистрации
-    registration_button_click = page.get_by_test_id('registration-page-registration-button')
-    registration_button_click.click()
-
+    registration_page.registration_form.fill(email='user.name@gmail.com', username='username', password='password')
+    registration_page.click_registration_button()
     # Сохранения состояния клиента
     context.storage_state(path='browser-state.json')
 

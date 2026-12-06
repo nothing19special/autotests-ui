@@ -1,8 +1,6 @@
-from playwright.sync_api import sync_playwright, expect, Page
 import pytest
 
-from fixtures.pages import registration_page
-from pages.login_page import LoginPage
+from pages.authentication.login_page import LoginPage
 
 @pytest.mark.regression
 @pytest.mark.authorization
