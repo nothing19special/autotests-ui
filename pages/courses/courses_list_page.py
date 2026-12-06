@@ -1,5 +1,6 @@
 from playwright.sync_api import Page, expect
 
+from components.courses.course_view_menu_component import CourseViewMenuComponent
 from components.navigation.navbar_component import NavbarComponent
 from components.navigation.sidebar_component import SidebarComponent
 from components.views.empty_view_component import EmptyViewComponent
@@ -18,6 +19,7 @@ class CoursesListPage(BasePage):
 
         self.toolbar_view = CoursesListToolbarViewComponent(page)
         self.empty_view = EmptyViewComponent(page, 'courses-list')
+        self.course_view_menu = CourseViewMenuComponent(page)
 
     def check_visible_empty_view(self):
         self.empty_view.check_visible(

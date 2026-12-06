@@ -28,6 +28,7 @@ def initialize_browser_state(playwright: Playwright) -> None:
     registration_page.click_registration_button()
     # Сохранения состояния клиента
     context.storage_state(path='browser-state.json')
+    browser.close()
 
 
 #Создание страницы с новым контекстом

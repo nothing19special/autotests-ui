@@ -18,18 +18,17 @@ class CourseViewComponent(BaseComponent):
         self.min_score_text = Text(page, 'course-min-score-info-row-view-text', 'Min score')
         self.estimated_time_text = Text(page, 'course-estimated-time-info-row-view-text', 'Estimated time')
 
-    def check_visible(self, index: int, title: str, max_score: str, min_score: str, estimated_time: str):
+    def check_visible(self, index: int):
         # Используем nth=index для поиска элементов по индексу
         self.image.check_visible(nth=index)
-
         self.title.check_visible(nth=index)
-        self.title.check_have_text(title, nth=index)
-
         self.max_score_text.check_visible(nth=index)
-        self.max_score_text.check_have_text(f"Max score: {max_score}", nth=index)
-
         self.min_score_text.check_visible(nth=index)
-        self.min_score_text.check_have_text(f"Min score: {min_score}", nth=index)
-
         self.estimated_time_text.check_visible(nth=index)
+
+    def check_have_value(self, index: int, title: str, max_score: str, min_score: str, estimated_time: str):
+        # Используем nth=index для поиска элементов по индексу
+        self.title.check_have_text(title, nth=index)
+        self.max_score_text.check_have_text(f"Max score: {max_score}", nth=index)
+        self.min_score_text.check_have_text(f"Min score: {min_score}", nth=index)
         self.estimated_time_text.check_have_text(f"Estimated time: {estimated_time}", nth=index)
